@@ -17,7 +17,50 @@
           ".write": "auth != null && root.child('games').child($pin).child('meta/host').val() === auth.uid",
           "$uid": {
             ".write": "auth != null && auth.uid === $uid && root.child('games').child($pin).child('meta/open').val() === true",
-            ".validate": "newData.child('nick').isString() && newData.child('nick').val().length > 0 && newData.child('nick').val().length <= 20 && newData.child('points').isNumber()"
+            ".validate": "newData.child('nick').isString() && newData.child('nick').val().length > 0 && newData.child('nick').val().length <= 20 && newData.child('points').isNumber()",
+            "v": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+            },
+            "level": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "correct": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+            },
+            "total": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+            },
+            "wrong": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+            },
+            "points": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+            },
+            "updated": {
+              ".validate": "newData.isNumber()"
+            },
+            "nick": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+            },
+            "cls": {
+              ".validate": "newData.isString() && newData.val().length <= 30"
+            },
+            "cleared": {
+              "$i": {
+                ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.isString() && newData.val().length <= 30"
+              }
+            },
+            "zs": {
+              "$z": {
+                ".validate": "$z.length <= 30",
+                "$k": {
+                  ".validate": "$k.matches(/^[01]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       }
